@@ -1,0 +1,228 @@
+﻿<Window x:Class="NewTechnologiesWPF.ProductWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="{Binding WindowTitle}" 
+        Height="600" Width="800"
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <Border Grid.Row="0" 
+                Background="#FF1E3A8A" 
+                CornerRadius="3" 
+                Padding="10">
+            <TextBlock Text="{Binding WindowTitle}" 
+                       Foreground="White" 
+                       FontSize="16" 
+                       FontWeight="Bold"/>
+        </Border>
+
+        <!-- Основные поля -->
+        <ScrollViewer Grid.Row="1" 
+                      Margin="0 10 0 0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Левая колонка -->
+                <StackPanel Grid.Column="0" 
+                            Margin="0 0 10 0">
+                    <!-- Артикул -->
+                    <TextBlock Text="Артикул*" 
+                               FontWeight="Bold" 
+                               Margin="0 5 0 2"/>
+                    <TextBox x:Name="ArticleTextBox" 
+                             Text="{Binding Product.Article, UpdateSourceTrigger=PropertyChanged}"
+                             Height="30"/>
+
+                    <!-- Тип продукции -->
+                    <TextBlock Text="Тип продукции*" 
+                               FontWeight="Bold" 
+                               Margin="0 10 0 2"/>
+                    <ComboBox x:Name="ProductTypeCombo" 
+                              DisplayMemberPath="name"
+                              SelectedValuePath="id"
+                              SelectedValue="{Binding Product.ProductTypeId}"
+                              Height="30"/>
+
+                    <!-- Название -->
+                    <TextBlock Text="Название*" 
+                               FontWeight="Bold" 
+                               Margin="0 10 0 2"/>
+                    <TextBox Text="{Binding Product.Name, UpdateSourceTrigger=PropertyChanged}"
+                             Height="30"/>
+
+                    <!-- Описание -->
+                    <TextBlock Text="Описание" 
+                               FontWeight="Bold" 
+                               Margin="0 10 0 2"/>
+                    <TextBox Text="{Binding Product.Description, UpdateSourceTrigger=PropertyChanged}"
+                             Height="60"
+                             TextWrapping="Wrap"
+                             AcceptsReturn="True"/>
+
+                    <!-- Минимальная цена -->
+                    <TextBlock Text="Минимальная цена (для партнера)*" 
+                               FontWeight="Bold" 
+                               Margin="0 10 0 2"/>
+                    <TextBox Text="{Binding Product.MinPrice, StringFormat={}{0:N2}}"
+                             Height="30"/>
+
+                    <!-- Себестоимость -->
+                    <TextBlock Text="Себестоимость*" 
+                               FontWeight="Bold" 
+                               Margin="0 10 0 2"/>
+                    <TextBox Text="{Binding Product.CostPrice, StringFormat={}{0:N2}}"
+                             Height="30"/>
+
+                    <!-- Время изготовления -->
+                    <TextBlock Text="Время изготовления*" 
+                               FontWeight="Bold" 
+                               Margin="0 10 0 2"/>
+                    <TextBox Text="{Binding Product.MakingTime}"
+                             Height="30"/>
+                </StackPanel>
+
+                <!-- Правая колонка -->
+                <StackPanel Grid.Column="1">
+                    <!-- Габариты -->
+                    <TextBlock Text="Габариты упаковки" 
+                               FontWeight="Bold" 
+                               Margin="0 0 0 2"/>
+                    <Grid Margin="0 5 0 10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Длина (см)" 
+                                       FontSize="10"/>
+                            <TextBox Text="{Binding Product.Length, StringFormat={}{0:N1}}"
+                                     Height="25"/>
+                        </StackPanel>
+
+                        <TextBlock Grid.Column="1" 
+                                   Text="×" 
+                                   VerticalAlignment="Center"/>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Ширина (см)" 
+                                       FontSize="10"/>
+                            <TextBox Text="{Binding Product.Width, StringFormat={}{0:N1}}"
+                                     Height="25"/>
+                        </StackPanel>
+
+                        <TextBlock Grid.Column="3" 
+                                   Text="×" 
+                                   VerticalAlignment="Center"/>
+
+                        <StackPanel Grid.Column="4">
+                            <TextBlock Text="Высота (см)" 
+                                       FontSize="10"/>
+                            <TextBox Text="{Binding Product.Height, StringFormat={}{0:N1}}"
+                                     Height="25"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Вес -->
+                    <Grid Margin="0 0 0 10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Вес без упаковки (кг)*" 
+                                       FontWeight="Bold"/>
+                            <TextBox Text="{Binding Product.WeightWithoutPackaging, StringFormat={}{0:N2}}"
+                                     Height="30"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Вес с упаковкой (кг)*" 
+                                       FontWeight="Bold"/>
+                            <TextBox Text="{Binding Product.WeightWithPackaging, StringFormat={}{0:N2}}"
+                                     Height="30"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Сертификат и стандарт -->
+                    <TextBlock Text="Сертификат качества" 
+                               FontWeight="Bold" 
+                               Margin="0 10 0 2"/>
+                    <TextBox Text="{Binding Product.QualityCertificate}"
+                             Height="30"/>
+
+                    <TextBlock Text="Номер стандарта" 
+                               FontWeight="Bold" 
+                               Margin="0 10 0 2"/>
+                    <TextBox Text="{Binding Product.StandardNumber}"
+                             Height="30"/>
+
+                    <!-- Изображение -->
+                    <TextBlock Text="Изображение" 
+                               FontWeight="Bold" 
+                               Margin="0 10 0 2"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBox Grid.Column="0" 
+                                 Text="{Binding Product.Image}"
+                                 Height="30"/>
+
+                        <Button Grid.Column="1" 
+                                Content="Обзор" 
+                                Margin="5 0 0 0"
+                                Click="BrowseImage_Click"/>
+                    </Grid>
+
+                    <!-- Предпросмотр изображения -->
+                    <Border BorderBrush="#CCCCCC" 
+                            BorderThickness="1" 
+                            Margin="0 10 0 0" 
+                            Height="150">
+                        <Image Source="{Binding Product.Image}"
+                               Stretch="Uniform"/>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+
+        <!-- Кнопки -->
+        <StackPanel Grid.Row="2" 
+                    Orientation="Horizontal" 
+                    HorizontalAlignment="Right" 
+                    Margin="0 10 0 0">
+            <Button Content="Сохранить" 
+                    Width="100" 
+                    Height="35" 
+                    Background="#FF4CAF50" 
+                    Foreground="White"
+                    Click="SaveButton_Click"/>
+
+            <Button Content="Отмена" 
+                    Width="100" 
+                    Height="35" 
+                    Margin="10 0 0 0"
+                    Click="CancelButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

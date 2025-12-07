@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="ed491361058d4f4aa2f7f413a130e1e5" Name="Diagram1">
+        <EntityTypeShape EntityType="New_technologies_GorbunovModel.employee_types" Width="1.5" PointX="0.75" PointY="1.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="New_technologies_GorbunovModel.employees" Width="1.5" PointX="3" PointY="1.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="New_technologies_GorbunovModel.materials" Width="1.5" PointX="10.25" PointY="5" IsExpanded="true" />
+        <EntityTypeShape EntityType="New_technologies_GorbunovModel.matetial_types" Width="1.5" PointX="8" PointY="8.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="New_technologies_GorbunovModel.order_status_types" Width="1.5" PointX="3" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="New_technologies_GorbunovModel.orders" Width="1.5" PointX="5.25" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="New_technologies_GorbunovModel.orders_content" Width="1.5" PointX="7.5" PointY="1.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="New_technologies_GorbunovModel.partner_types" Width="1.5" PointX="0.75" PointY="8.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="New_technologies_GorbunovModel.partners" Width="1.5" PointX="3" PointY="7.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="New_technologies_GorbunovModel.product_types" Width="1.5" PointX="3" PointY="13.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="New_technologies_GorbunovModel.products" Width="1.5" PointX="5.25" PointY="12.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="New_technologies_GorbunovModel.supplier_types" Width="1.5" PointX="5.75" PointY="6.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="New_technologies_GorbunovModel.suppliers" Width="1.5" PointX="8" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="New_technologies_GorbunovModel.sysdiagrams" Width="1.5" PointX="9.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="New_technologies_GorbunovModel.unit_types" Width="1.5" PointX="8" PointY="11.25" IsExpanded="true" />
+        <AssociationConnector Association="New_technologies_GorbunovModel.FK_employees_employee_types" ManuallyRouted="false" />
+        <AssociationConnector Association="New_technologies_GorbunovModel.FK_orders_employees" ManuallyRouted="false" />
+        <AssociationConnector Association="New_technologies_GorbunovModel.FK_materials_matetial_types" ManuallyRouted="false" />
+        <AssociationConnector Association="New_technologies_GorbunovModel.FK_materials_suppliers" ManuallyRouted="false" />
+        <AssociationConnector Association="New_technologies_GorbunovModel.FK_materials_unit_types" ManuallyRouted="false" />
+        <AssociationConnector Association="New_technologies_GorbunovModel.FK_orders_order_status_types" ManuallyRouted="false" />
+        <AssociationConnector Association="New_technologies_GorbunovModel.FK_orders_content_orders" ManuallyRouted="false" />
+        <AssociationConnector Association="New_technologies_GorbunovModel.FK_orders_partners" ManuallyRouted="false" />
+        <AssociationConnector Association="New_technologies_GorbunovModel.FK_orders_content_products" ManuallyRouted="false" />
+        <AssociationConnector Association="New_technologies_GorbunovModel.FK_partners_partner_types" ManuallyRouted="false" />
+        <AssociationConnector Association="New_technologies_GorbunovModel.FK_products_product_types" ManuallyRouted="false" />
+        <AssociationConnector Association="New_technologies_GorbunovModel.FK_suppliers_supplier_types" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

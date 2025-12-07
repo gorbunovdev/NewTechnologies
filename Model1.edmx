@@ -1,0 +1,955 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище New_technologies_GorbunovModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="employee_types">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="employees">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="surname" Type="nvarchar" MaxLength="50" />
+          <Property Name="name" Type="nvarchar" MaxLength="50" />
+          <Property Name="patronymic" Type="nvarchar" MaxLength="50" />
+          <Property Name="is_married" Type="bit" />
+          <Property Name="is_healthy" Type="bit" />
+          <Property Name="employee_type_id" Type="int" />
+        </EntityType>
+        <EntityType Name="materials">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="nvarchar" MaxLength="50" />
+          <Property Name="supplier_id" Type="int" />
+          <Property Name="quantity_per_package" Type="int" />
+          <Property Name="unit_type_id" Type="int" />
+          <Property Name="description" Type="nvarchar" MaxLength="100" />
+          <Property Name="image" Type="nvarchar" MaxLength="50" />
+          <Property Name="price" Type="float" />
+          <Property Name="quanity_in_storage" Type="int" />
+          <Property Name="min_quanity" Type="int" />
+          <Property Name="material_type_id" Type="int" />
+        </EntityType>
+        <EntityType Name="matetial_types">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="order_status_types">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="orders">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="date" Type="datetime" />
+          <Property Name="order_status_type_id" Type="int" />
+          <Property Name="employee_id" Type="int" />
+          <Property Name="total_price" Type="int" />
+          <Property Name="partner_id" Type="int" />
+        </EntityType>
+        <EntityType Name="orders_content">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="product_id" Type="int" />
+          <Property Name="count" Type="int" />
+          <Property Name="order_id" Type="int" />
+        </EntityType>
+        <EntityType Name="partner_types">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="partners">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="company_name" Type="nvarchar" MaxLength="100" />
+          <Property Name="partner_type_id" Type="int" />
+          <Property Name="adress" Type="nvarchar" MaxLength="100" />
+          <Property Name="INN" Type="nvarchar" MaxLength="12" />
+          <Property Name="director_surname" Type="nvarchar" MaxLength="50" />
+          <Property Name="director_name" Type="nvarchar" MaxLength="50" />
+          <Property Name="director_patronymic" Type="nvarchar" MaxLength="50" />
+          <Property Name="phone" Type="nvarchar" MaxLength="11" />
+          <Property Name="email" Type="nvarchar" MaxLength="50" />
+          <Property Name="logo" Type="nvarchar" MaxLength="50" />
+          <Property Name="rating" Type="int" />
+        </EntityType>
+        <EntityType Name="product_types">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="products">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="article" Type="nvarchar" MaxLength="13" />
+          <Property Name="product_type_id" Type="int" />
+          <Property Name="name" Type="nvarchar" MaxLength="50" />
+          <Property Name="description" Type="nvarchar" MaxLength="100" />
+          <Property Name="image" Type="nvarchar" MaxLength="50" />
+          <Property Name="min_price" Type="float" />
+          <Property Name="width" Type="float" />
+          <Property Name="height" Type="float" />
+          <Property Name="length" Type="float" />
+          <Property Name="weight_without_packaging" Type="float" />
+          <Property Name="weight_with_packaging" Type="float" />
+          <Property Name="cost_price" Type="float" />
+          <Property Name="making_time" Type="time" Precision="7" Nullable="false" />
+        </EntityType>
+        <EntityType Name="supplier_types">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="suppliers">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="supplier_type_id" Type="int" />
+          <Property Name="name" Type="nvarchar" MaxLength="50" />
+          <Property Name="INN" Type="nvarchar" MaxLength="12" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <EntityType Name="unit_types">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <Association Name="FK_employees_employee_types">
+          <End Role="employee_types" Type="Self.employee_types" Multiplicity="0..1" />
+          <End Role="employees" Type="Self.employees" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="employee_types">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="employees">
+              <PropertyRef Name="employee_type_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_materials_matetial_types">
+          <End Role="matetial_types" Type="Self.matetial_types" Multiplicity="0..1" />
+          <End Role="materials" Type="Self.materials" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="matetial_types">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="materials">
+              <PropertyRef Name="material_type_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_materials_suppliers">
+          <End Role="suppliers" Type="Self.suppliers" Multiplicity="0..1" />
+          <End Role="materials" Type="Self.materials" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="suppliers">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="materials">
+              <PropertyRef Name="supplier_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_materials_unit_types">
+          <End Role="unit_types" Type="Self.unit_types" Multiplicity="0..1" />
+          <End Role="materials" Type="Self.materials" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="unit_types">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="materials">
+              <PropertyRef Name="unit_type_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_orders_content_orders">
+          <End Role="orders" Type="Self.orders" Multiplicity="0..1" />
+          <End Role="orders_content" Type="Self.orders_content" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="orders">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="orders_content">
+              <PropertyRef Name="order_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_orders_content_products">
+          <End Role="products" Type="Self.products" Multiplicity="0..1" />
+          <End Role="orders_content" Type="Self.orders_content" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="products">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="orders_content">
+              <PropertyRef Name="product_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_orders_employees">
+          <End Role="employees" Type="Self.employees" Multiplicity="0..1" />
+          <End Role="orders" Type="Self.orders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="employees">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="orders">
+              <PropertyRef Name="employee_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_orders_order_status_types">
+          <End Role="order_status_types" Type="Self.order_status_types" Multiplicity="0..1" />
+          <End Role="orders" Type="Self.orders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="order_status_types">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="orders">
+              <PropertyRef Name="order_status_type_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_orders_partners">
+          <End Role="partners" Type="Self.partners" Multiplicity="0..1" />
+          <End Role="orders" Type="Self.orders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="partners">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="orders">
+              <PropertyRef Name="partner_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_partners_partner_types">
+          <End Role="partner_types" Type="Self.partner_types" Multiplicity="0..1" />
+          <End Role="partners" Type="Self.partners" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="partner_types">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="partners">
+              <PropertyRef Name="partner_type_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_products_product_types">
+          <End Role="product_types" Type="Self.product_types" Multiplicity="0..1" />
+          <End Role="products" Type="Self.products" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="product_types">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="products">
+              <PropertyRef Name="product_type_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_suppliers_supplier_types">
+          <End Role="supplier_types" Type="Self.supplier_types" Multiplicity="0..1" />
+          <End Role="suppliers" Type="Self.suppliers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="supplier_types">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="suppliers">
+              <PropertyRef Name="supplier_type_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище New_technologies_GorbunovModelContainer">
+          <EntitySet Name="employee_types" EntityType="Self.employee_types" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="employees" EntityType="Self.employees" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="materials" EntityType="Self.materials" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="matetial_types" EntityType="Self.matetial_types" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="order_status_types" EntityType="Self.order_status_types" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="orders" EntityType="Self.orders" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="orders_content" EntityType="Self.orders_content" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="partner_types" EntityType="Self.partner_types" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="partners" EntityType="Self.partners" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="product_types" EntityType="Self.product_types" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="products" EntityType="Self.products" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="supplier_types" EntityType="Self.supplier_types" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="suppliers" EntityType="Self.suppliers" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="unit_types" EntityType="Self.unit_types" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_employees_employee_types" Association="Self.FK_employees_employee_types">
+            <End Role="employee_types" EntitySet="employee_types" />
+            <End Role="employees" EntitySet="employees" />
+          </AssociationSet>
+          <AssociationSet Name="FK_materials_matetial_types" Association="Self.FK_materials_matetial_types">
+            <End Role="matetial_types" EntitySet="matetial_types" />
+            <End Role="materials" EntitySet="materials" />
+          </AssociationSet>
+          <AssociationSet Name="FK_materials_suppliers" Association="Self.FK_materials_suppliers">
+            <End Role="suppliers" EntitySet="suppliers" />
+            <End Role="materials" EntitySet="materials" />
+          </AssociationSet>
+          <AssociationSet Name="FK_materials_unit_types" Association="Self.FK_materials_unit_types">
+            <End Role="unit_types" EntitySet="unit_types" />
+            <End Role="materials" EntitySet="materials" />
+          </AssociationSet>
+          <AssociationSet Name="FK_orders_content_orders" Association="Self.FK_orders_content_orders">
+            <End Role="orders" EntitySet="orders" />
+            <End Role="orders_content" EntitySet="orders_content" />
+          </AssociationSet>
+          <AssociationSet Name="FK_orders_content_products" Association="Self.FK_orders_content_products">
+            <End Role="products" EntitySet="products" />
+            <End Role="orders_content" EntitySet="orders_content" />
+          </AssociationSet>
+          <AssociationSet Name="FK_orders_employees" Association="Self.FK_orders_employees">
+            <End Role="employees" EntitySet="employees" />
+            <End Role="orders" EntitySet="orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_orders_order_status_types" Association="Self.FK_orders_order_status_types">
+            <End Role="order_status_types" EntitySet="order_status_types" />
+            <End Role="orders" EntitySet="orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_orders_partners" Association="Self.FK_orders_partners">
+            <End Role="partners" EntitySet="partners" />
+            <End Role="orders" EntitySet="orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_partners_partner_types" Association="Self.FK_partners_partner_types">
+            <End Role="partner_types" EntitySet="partner_types" />
+            <End Role="partners" EntitySet="partners" />
+          </AssociationSet>
+          <AssociationSet Name="FK_products_product_types" Association="Self.FK_products_product_types">
+            <End Role="product_types" EntitySet="product_types" />
+            <End Role="products" EntitySet="products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_suppliers_supplier_types" Association="Self.FK_suppliers_supplier_types">
+            <End Role="supplier_types" EntitySet="supplier_types" />
+            <End Role="suppliers" EntitySet="suppliers" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="New_technologies_GorbunovModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="employee_types">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="employees" Relationship="Self.FK_employees_employee_types" FromRole="employee_types" ToRole="employees" />
+        </EntityType>
+        <EntityType Name="employees">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="surname" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="patronymic" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="is_married" Type="Boolean" />
+          <Property Name="is_healthy" Type="Boolean" />
+          <Property Name="employee_type_id" Type="Int32" />
+          <NavigationProperty Name="employee_types" Relationship="Self.FK_employees_employee_types" FromRole="employees" ToRole="employee_types" />
+          <NavigationProperty Name="orders" Relationship="Self.FK_orders_employees" FromRole="employees" ToRole="orders" />
+        </EntityType>
+        <EntityType Name="materials">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="supplier_id" Type="Int32" />
+          <Property Name="quantity_per_package" Type="Int32" />
+          <Property Name="unit_type_id" Type="Int32" />
+          <Property Name="description" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="image" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="price" Type="Double" />
+          <Property Name="quanity_in_storage" Type="Int32" />
+          <Property Name="min_quanity" Type="Int32" />
+          <Property Name="material_type_id" Type="Int32" />
+          <NavigationProperty Name="matetial_types" Relationship="Self.FK_materials_matetial_types" FromRole="materials" ToRole="matetial_types" />
+          <NavigationProperty Name="suppliers" Relationship="Self.FK_materials_suppliers" FromRole="materials" ToRole="suppliers" />
+          <NavigationProperty Name="unit_types" Relationship="Self.FK_materials_unit_types" FromRole="materials" ToRole="unit_types" />
+        </EntityType>
+        <EntityType Name="matetial_types">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="materials" Relationship="Self.FK_materials_matetial_types" FromRole="matetial_types" ToRole="materials" />
+        </EntityType>
+        <EntityType Name="order_status_types">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="orders" Relationship="Self.FK_orders_order_status_types" FromRole="order_status_types" ToRole="orders" />
+        </EntityType>
+        <EntityType Name="orders">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="date" Type="DateTime" Precision="3" />
+          <Property Name="order_status_type_id" Type="Int32" />
+          <Property Name="employee_id" Type="Int32" />
+          <Property Name="total_price" Type="Int32" />
+          <Property Name="partner_id" Type="Int32" />
+          <NavigationProperty Name="employees" Relationship="Self.FK_orders_employees" FromRole="orders" ToRole="employees" />
+          <NavigationProperty Name="order_status_types" Relationship="Self.FK_orders_order_status_types" FromRole="orders" ToRole="order_status_types" />
+          <NavigationProperty Name="orders_content" Relationship="Self.FK_orders_content_orders" FromRole="orders" ToRole="orders_content" />
+          <NavigationProperty Name="partners" Relationship="Self.FK_orders_partners" FromRole="orders" ToRole="partners" />
+        </EntityType>
+        <EntityType Name="orders_content">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="product_id" Type="Int32" />
+          <Property Name="count" Type="Int32" />
+          <Property Name="order_id" Type="Int32" />
+          <NavigationProperty Name="orders" Relationship="Self.FK_orders_content_orders" FromRole="orders_content" ToRole="orders" />
+          <NavigationProperty Name="products" Relationship="Self.FK_orders_content_products" FromRole="orders_content" ToRole="products" />
+        </EntityType>
+        <EntityType Name="partner_types">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="partners" Relationship="Self.FK_partners_partner_types" FromRole="partner_types" ToRole="partners" />
+        </EntityType>
+        <EntityType Name="partners">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="company_name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="partner_type_id" Type="Int32" />
+          <Property Name="adress" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="INN" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="director_surname" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="director_name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="director_patronymic" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="phone" Type="String" MaxLength="11" FixedLength="false" Unicode="true" />
+          <Property Name="email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="logo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="rating" Type="Int32" />
+          <NavigationProperty Name="orders" Relationship="Self.FK_orders_partners" FromRole="partners" ToRole="orders" />
+          <NavigationProperty Name="partner_types" Relationship="Self.FK_partners_partner_types" FromRole="partners" ToRole="partner_types" />
+        </EntityType>
+        <EntityType Name="product_types">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="products" Relationship="Self.FK_products_product_types" FromRole="product_types" ToRole="products" />
+        </EntityType>
+        <EntityType Name="products">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="article" Type="String" MaxLength="13" FixedLength="false" Unicode="true" />
+          <Property Name="product_type_id" Type="Int32" />
+          <Property Name="name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="description" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="image" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="min_price" Type="Double" />
+          <Property Name="width" Type="Double" />
+          <Property Name="height" Type="Double" />
+          <Property Name="length" Type="Double" />
+          <Property Name="weight_without_packaging" Type="Double" />
+          <Property Name="weight_with_packaging" Type="Double" />
+          <Property Name="cost_price" Type="Double" />
+          <Property Name="making_time" Type="Time" Nullable="false" Precision="7" />
+          <NavigationProperty Name="orders_content" Relationship="Self.FK_orders_content_products" FromRole="products" ToRole="orders_content" />
+          <NavigationProperty Name="product_types" Relationship="Self.FK_products_product_types" FromRole="products" ToRole="product_types" />
+        </EntityType>
+        <EntityType Name="supplier_types">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="suppliers" Relationship="Self.FK_suppliers_supplier_types" FromRole="supplier_types" ToRole="suppliers" />
+        </EntityType>
+        <EntityType Name="suppliers">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="supplier_type_id" Type="Int32" />
+          <Property Name="name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="INN" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="materials" Relationship="Self.FK_materials_suppliers" FromRole="suppliers" ToRole="materials" />
+          <NavigationProperty Name="supplier_types" Relationship="Self.FK_suppliers_supplier_types" FromRole="suppliers" ToRole="supplier_types" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="unit_types">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="materials" Relationship="Self.FK_materials_unit_types" FromRole="unit_types" ToRole="materials" />
+        </EntityType>
+        <Association Name="FK_employees_employee_types">
+          <End Role="employee_types" Type="Self.employee_types" Multiplicity="0..1" />
+          <End Role="employees" Type="Self.employees" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="employee_types">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="employees">
+              <PropertyRef Name="employee_type_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_orders_employees">
+          <End Role="employees" Type="Self.employees" Multiplicity="0..1" />
+          <End Role="orders" Type="Self.orders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="employees">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="orders">
+              <PropertyRef Name="employee_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_materials_matetial_types">
+          <End Role="matetial_types" Type="Self.matetial_types" Multiplicity="0..1" />
+          <End Role="materials" Type="Self.materials" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="matetial_types">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="materials">
+              <PropertyRef Name="material_type_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_materials_suppliers">
+          <End Role="suppliers" Type="Self.suppliers" Multiplicity="0..1" />
+          <End Role="materials" Type="Self.materials" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="suppliers">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="materials">
+              <PropertyRef Name="supplier_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_materials_unit_types">
+          <End Role="unit_types" Type="Self.unit_types" Multiplicity="0..1" />
+          <End Role="materials" Type="Self.materials" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="unit_types">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="materials">
+              <PropertyRef Name="unit_type_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_orders_order_status_types">
+          <End Role="order_status_types" Type="Self.order_status_types" Multiplicity="0..1" />
+          <End Role="orders" Type="Self.orders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="order_status_types">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="orders">
+              <PropertyRef Name="order_status_type_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_orders_content_orders">
+          <End Role="orders" Type="Self.orders" Multiplicity="0..1" />
+          <End Role="orders_content" Type="Self.orders_content" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="orders">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="orders_content">
+              <PropertyRef Name="order_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_orders_partners">
+          <End Role="partners" Type="Self.partners" Multiplicity="0..1" />
+          <End Role="orders" Type="Self.orders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="partners">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="orders">
+              <PropertyRef Name="partner_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_orders_content_products">
+          <End Role="products" Type="Self.products" Multiplicity="0..1" />
+          <End Role="orders_content" Type="Self.orders_content" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="products">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="orders_content">
+              <PropertyRef Name="product_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_partners_partner_types">
+          <End Role="partner_types" Type="Self.partner_types" Multiplicity="0..1" />
+          <End Role="partners" Type="Self.partners" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="partner_types">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="partners">
+              <PropertyRef Name="partner_type_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_products_product_types">
+          <End Role="product_types" Type="Self.product_types" Multiplicity="0..1" />
+          <End Role="products" Type="Self.products" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="product_types">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="products">
+              <PropertyRef Name="product_type_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_suppliers_supplier_types">
+          <End Role="supplier_types" Type="Self.supplier_types" Multiplicity="0..1" />
+          <End Role="suppliers" Type="Self.suppliers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="supplier_types">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="suppliers">
+              <PropertyRef Name="supplier_type_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="New_technologies_GorbunovEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="employee_types" EntityType="Self.employee_types" />
+          <EntitySet Name="employees" EntityType="Self.employees" />
+          <EntitySet Name="materials" EntityType="Self.materials" />
+          <EntitySet Name="matetial_types" EntityType="Self.matetial_types" />
+          <EntitySet Name="order_status_types" EntityType="Self.order_status_types" />
+          <EntitySet Name="orders" EntityType="Self.orders" />
+          <EntitySet Name="orders_content" EntityType="Self.orders_content" />
+          <EntitySet Name="partner_types" EntityType="Self.partner_types" />
+          <EntitySet Name="partners" EntityType="Self.partners" />
+          <EntitySet Name="product_types" EntityType="Self.product_types" />
+          <EntitySet Name="products" EntityType="Self.products" />
+          <EntitySet Name="supplier_types" EntityType="Self.supplier_types" />
+          <EntitySet Name="suppliers" EntityType="Self.suppliers" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
+          <EntitySet Name="unit_types" EntityType="Self.unit_types" />
+          <AssociationSet Name="FK_employees_employee_types" Association="Self.FK_employees_employee_types">
+            <End Role="employee_types" EntitySet="employee_types" />
+            <End Role="employees" EntitySet="employees" />
+          </AssociationSet>
+          <AssociationSet Name="FK_orders_employees" Association="Self.FK_orders_employees">
+            <End Role="employees" EntitySet="employees" />
+            <End Role="orders" EntitySet="orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_materials_matetial_types" Association="Self.FK_materials_matetial_types">
+            <End Role="matetial_types" EntitySet="matetial_types" />
+            <End Role="materials" EntitySet="materials" />
+          </AssociationSet>
+          <AssociationSet Name="FK_materials_suppliers" Association="Self.FK_materials_suppliers">
+            <End Role="suppliers" EntitySet="suppliers" />
+            <End Role="materials" EntitySet="materials" />
+          </AssociationSet>
+          <AssociationSet Name="FK_materials_unit_types" Association="Self.FK_materials_unit_types">
+            <End Role="unit_types" EntitySet="unit_types" />
+            <End Role="materials" EntitySet="materials" />
+          </AssociationSet>
+          <AssociationSet Name="FK_orders_order_status_types" Association="Self.FK_orders_order_status_types">
+            <End Role="order_status_types" EntitySet="order_status_types" />
+            <End Role="orders" EntitySet="orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_orders_content_orders" Association="Self.FK_orders_content_orders">
+            <End Role="orders" EntitySet="orders" />
+            <End Role="orders_content" EntitySet="orders_content" />
+          </AssociationSet>
+          <AssociationSet Name="FK_orders_partners" Association="Self.FK_orders_partners">
+            <End Role="partners" EntitySet="partners" />
+            <End Role="orders" EntitySet="orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_orders_content_products" Association="Self.FK_orders_content_products">
+            <End Role="products" EntitySet="products" />
+            <End Role="orders_content" EntitySet="orders_content" />
+          </AssociationSet>
+          <AssociationSet Name="FK_partners_partner_types" Association="Self.FK_partners_partner_types">
+            <End Role="partner_types" EntitySet="partner_types" />
+            <End Role="partners" EntitySet="partners" />
+          </AssociationSet>
+          <AssociationSet Name="FK_products_product_types" Association="Self.FK_products_product_types">
+            <End Role="product_types" EntitySet="product_types" />
+            <End Role="products" EntitySet="products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_suppliers_supplier_types" Association="Self.FK_suppliers_supplier_types">
+            <End Role="supplier_types" EntitySet="supplier_types" />
+            <End Role="suppliers" EntitySet="suppliers" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище New_technologies_GorbunovModelContainer" CdmEntityContainer="New_technologies_GorbunovEntities">
+          <EntitySetMapping Name="employee_types">
+            <EntityTypeMapping TypeName="New_technologies_GorbunovModel.employee_types">
+              <MappingFragment StoreEntitySet="employee_types">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="employees">
+            <EntityTypeMapping TypeName="New_technologies_GorbunovModel.employees">
+              <MappingFragment StoreEntitySet="employees">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="surname" ColumnName="surname" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="patronymic" ColumnName="patronymic" />
+                <ScalarProperty Name="is_married" ColumnName="is_married" />
+                <ScalarProperty Name="is_healthy" ColumnName="is_healthy" />
+                <ScalarProperty Name="employee_type_id" ColumnName="employee_type_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="materials">
+            <EntityTypeMapping TypeName="New_technologies_GorbunovModel.materials">
+              <MappingFragment StoreEntitySet="materials">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="supplier_id" ColumnName="supplier_id" />
+                <ScalarProperty Name="quantity_per_package" ColumnName="quantity_per_package" />
+                <ScalarProperty Name="unit_type_id" ColumnName="unit_type_id" />
+                <ScalarProperty Name="description" ColumnName="description" />
+                <ScalarProperty Name="image" ColumnName="image" />
+                <ScalarProperty Name="price" ColumnName="price" />
+                <ScalarProperty Name="quanity_in_storage" ColumnName="quanity_in_storage" />
+                <ScalarProperty Name="min_quanity" ColumnName="min_quanity" />
+                <ScalarProperty Name="material_type_id" ColumnName="material_type_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="matetial_types">
+            <EntityTypeMapping TypeName="New_technologies_GorbunovModel.matetial_types">
+              <MappingFragment StoreEntitySet="matetial_types">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="order_status_types">
+            <EntityTypeMapping TypeName="New_technologies_GorbunovModel.order_status_types">
+              <MappingFragment StoreEntitySet="order_status_types">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="orders">
+            <EntityTypeMapping TypeName="New_technologies_GorbunovModel.orders">
+              <MappingFragment StoreEntitySet="orders">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="date" ColumnName="date" />
+                <ScalarProperty Name="order_status_type_id" ColumnName="order_status_type_id" />
+                <ScalarProperty Name="employee_id" ColumnName="employee_id" />
+                <ScalarProperty Name="total_price" ColumnName="total_price" />
+                <ScalarProperty Name="partner_id" ColumnName="partner_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="orders_content">
+            <EntityTypeMapping TypeName="New_technologies_GorbunovModel.orders_content">
+              <MappingFragment StoreEntitySet="orders_content">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="product_id" ColumnName="product_id" />
+                <ScalarProperty Name="count" ColumnName="count" />
+                <ScalarProperty Name="order_id" ColumnName="order_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="partner_types">
+            <EntityTypeMapping TypeName="New_technologies_GorbunovModel.partner_types">
+              <MappingFragment StoreEntitySet="partner_types">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="partners">
+            <EntityTypeMapping TypeName="New_technologies_GorbunovModel.partners">
+              <MappingFragment StoreEntitySet="partners">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="company_name" ColumnName="company_name" />
+                <ScalarProperty Name="partner_type_id" ColumnName="partner_type_id" />
+                <ScalarProperty Name="adress" ColumnName="adress" />
+                <ScalarProperty Name="INN" ColumnName="INN" />
+                <ScalarProperty Name="director_surname" ColumnName="director_surname" />
+                <ScalarProperty Name="director_name" ColumnName="director_name" />
+                <ScalarProperty Name="director_patronymic" ColumnName="director_patronymic" />
+                <ScalarProperty Name="phone" ColumnName="phone" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="logo" ColumnName="logo" />
+                <ScalarProperty Name="rating" ColumnName="rating" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="product_types">
+            <EntityTypeMapping TypeName="New_technologies_GorbunovModel.product_types">
+              <MappingFragment StoreEntitySet="product_types">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="products">
+            <EntityTypeMapping TypeName="New_technologies_GorbunovModel.products">
+              <MappingFragment StoreEntitySet="products">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="article" ColumnName="article" />
+                <ScalarProperty Name="product_type_id" ColumnName="product_type_id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="description" ColumnName="description" />
+                <ScalarProperty Name="image" ColumnName="image" />
+                <ScalarProperty Name="min_price" ColumnName="min_price" />
+                <ScalarProperty Name="width" ColumnName="width" />
+                <ScalarProperty Name="height" ColumnName="height" />
+                <ScalarProperty Name="length" ColumnName="length" />
+                <ScalarProperty Name="weight_without_packaging" ColumnName="weight_without_packaging" />
+                <ScalarProperty Name="weight_with_packaging" ColumnName="weight_with_packaging" />
+                <ScalarProperty Name="cost_price" ColumnName="cost_price" />
+                <ScalarProperty Name="making_time" ColumnName="making_time" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="supplier_types">
+            <EntityTypeMapping TypeName="New_technologies_GorbunovModel.supplier_types">
+              <MappingFragment StoreEntitySet="supplier_types">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="suppliers">
+            <EntityTypeMapping TypeName="New_technologies_GorbunovModel.suppliers">
+              <MappingFragment StoreEntitySet="suppliers">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="supplier_type_id" ColumnName="supplier_type_id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="INN" ColumnName="INN" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="New_technologies_GorbunovModel.sysdiagrams">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="unit_types">
+            <EntityTypeMapping TypeName="New_technologies_GorbunovModel.unit_types">
+              <MappingFragment StoreEntitySet="unit_types">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

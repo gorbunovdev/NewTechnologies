@@ -1,0 +1,243 @@
+﻿<Window x:Class="NewTechnologiesWPF.OrderWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="{Binding WindowTitle}" 
+        Height="700" Width="900"
+        WindowStartupLocation="CenterOwner">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <Border Grid.Row="0" 
+                Background="#FF1E3A8A" 
+                Padding="10">
+            <TextBlock Text="{Binding WindowTitle}" 
+                       Foreground="White" 
+                       FontSize="16" 
+                       FontWeight="Bold"/>
+        </Border>
+
+        <!-- Основное содержимое -->
+        <Grid Grid.Row="1" 
+              Margin="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="300"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Левая часть: информация о заявке -->
+            <StackPanel Grid.Column="0" 
+                        Margin="0 0 10 0">
+                <!-- Информация о партнере -->
+                <GroupBox Header="Партнер">
+                    <StackPanel>
+                        <TextBlock Text="Партнер*" 
+                                   FontWeight="Bold" 
+                                   Margin="0 0 0 2"/>
+                        <ComboBox x:Name="PartnerCombo" 
+                                  DisplayMemberPath="company_name"
+                                  SelectedValuePath="id"
+                                  SelectedValue="{Binding SelectedPartnerId}"
+                                  Height="30"/>
+
+                        <TextBlock Text="Тип партнера" 
+                                   FontSize="11" 
+                                   Margin="0 5 0 0"/>
+                        <TextBlock x:Name="PartnerTypeText" 
+                                   FontSize="11" 
+                                   FontWeight="Bold"/>
+
+                        <TextBlock Text="Рейтинг" 
+                                   FontSize="11" 
+                                   Margin="0 5 0 0"/>
+                        <TextBlock x:Name="PartnerRatingText" 
+                                   FontSize="11" 
+                                   FontWeight="Bold"/>
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- Статус заявки -->
+                <GroupBox Header="Статус заявки" 
+                          Margin="0 10 0 0">
+                    <StackPanel>
+                        <TextBlock Text="Статус*" 
+                                   FontWeight="Bold" 
+                                   Margin="0 0 0 2"/>
+                        <ComboBox x:Name="StatusCombo" 
+                                  DisplayMemberPath="name"
+                                  SelectedValuePath="id"
+                                  SelectedValue="{Binding SelectedStatusId}"
+                                  Height="30"/>
+
+                        <TextBlock Text="Менеджер*" 
+                                   FontWeight="Bold" 
+                                   Margin="0 10 0 2"/>
+                        <ComboBox x:Name="ManagerCombo" 
+                                  DisplayMemberPath="FullName"
+                                  SelectedValuePath="id"
+                                  SelectedValue="{Binding SelectedManagerId}"
+                                  Height="30"/>
+
+                        <TextBlock Text="Дата создания" 
+                                   FontWeight="Bold" 
+                                   Margin="0 10 0 2"/>
+                        <DatePicker SelectedDate="{Binding OrderDate}"
+                                    Height="30"/>
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- Итоговая сумма -->
+                <Border Background="#FFF0F8FF" 
+                        BorderBrush="#FFBBDEFB" 
+                        BorderThickness="1" 
+                        CornerRadius="3" 
+                        Padding="10" 
+                        Margin="0 10 0 0">
+                    <StackPanel>
+                        <TextBlock Text="Итоговая сумма" 
+                                   FontSize="14" 
+                                   FontWeight="Bold"/>
+                        <TextBlock Text="{Binding TotalAmount, StringFormat={}{0:N2} ₽}" 
+                                   FontSize="20" 
+                                   FontWeight="Bold" 
+                                   Foreground="#FF1E3A8A"/>
+
+                        <TextBlock Text="Количество товаров" 
+                                   Margin="0 5 0 0"/>
+                        <TextBlock Text="{Binding TotalProductsCount}"
+                                   FontSize="16"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- Правая часть: товары в заявке -->
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Панель добавления товаров -->
+                <Border Grid.Row="0" 
+                        Background="#FFF5F5F5" 
+                        Padding="10" 
+                        CornerRadius="3">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <ComboBox Grid.Column="0" 
+                                  x:Name="ProductCombo"
+                                  DisplayMemberPath="name"
+                                  SelectedValuePath="id"
+                                  Height="30"/>
+
+                        <TextBlock Grid.Column="1" 
+                                   Text="Количество:" 
+                                   Margin="10 0 5 0" 
+                                   VerticalAlignment="Center"/>
+
+                        <TextBox Grid.Column="2" 
+                                 x:Name="QuantityTextBox" 
+                                 Text="1" 
+                                 Height="30"/>
+
+                        <Button Grid.Column="3" 
+                                Content="Добавить" 
+                                Width="80" 
+                                Height="30" 
+                                Margin="10 0 0 0" 
+                                Background="#FF4CAF50" 
+                                Foreground="White"
+                                Click="AddProductButton_Click"/>
+                    </Grid>
+                </Border>
+
+                <!-- Список товаров в заявке -->
+                <DataGrid Grid.Row="1" 
+                          x:Name="OrderItemsDataGrid" 
+                          Margin="0 10 0 0" 
+                          AutoGenerateColumns="False"
+                          CanUserAddRows="False"
+                          CanUserDeleteRows="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Товар" 
+                                            Binding="{Binding ProductName}" 
+                                            Width="*"/>
+
+                        <DataGridTextColumn Header="Цена за шт." 
+                                            Binding="{Binding UnitPrice, StringFormat={}{0:N2} ₽}" 
+                                            Width="100"/>
+
+                        <DataGridTextColumn Header="Кол-во" 
+                                            Binding="{Binding Quantity}" 
+                                            Width="80"/>
+
+                        <DataGridTextColumn Header="Сумма" 
+                                            Binding="{Binding TotalPrice, StringFormat={}{0:N2} ₽}" 
+                                            Width="100"/>
+
+                        <DataGridTemplateColumn Header="Действия" 
+                                                Width="80">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Content="Удалить" 
+                                            Padding="5 2" 
+                                            Background="#FFD32F2F" 
+                                            Foreground="White"
+                                            Click="RemoveItemButton_Click"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <!-- Информация о товаре -->
+                <Border Grid.Row="2" 
+                        Background="#FFF9F9F9" 
+                        BorderBrush="#FFE0E0E0" 
+                        BorderThickness="0 1 0 0" 
+                        Padding="10" 
+                        Margin="0 10 0 0">
+                    <TextBlock x:Name="ProductInfoText" 
+                               TextWrapping="Wrap"/>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <!-- Кнопки -->
+        <Border Grid.Row="2" 
+                Background="#FFF5F5F5" 
+                BorderBrush="#FFE0E0E0" 
+                BorderThickness="0 1 0 0">
+            <StackPanel Orientation="Horizontal" 
+                        HorizontalAlignment="Right" 
+                        Margin="10">
+                <Button Content="Сохранить" 
+                        Width="100" 
+                        Height="35" 
+                        Background="#FF4CAF50" 
+                        Foreground="White"
+                        Click="SaveButton_Click"/>
+
+                <Button Content="Отмена" 
+                        Width="100" 
+                        Height="35" 
+                        Margin="10 0 0 0"
+                        Click="CancelButton_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
